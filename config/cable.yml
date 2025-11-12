@@ -1,0 +1,14 @@
+default: &default
+  adapter: redis
+  url: <%= ENV.fetch("CACHE_HOST") %>
+  channel_prefix: chitchat-api
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default
+
